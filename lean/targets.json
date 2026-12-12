@@ -24,6 +24,30 @@
           "value": "这一猜想询问，连通相互作用图的基态生成多项式是否总在共同半径大于一的开多圆盘内无零点。更强的断言给出了仅取决于相互作用参数的精确半径。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero parameter belongs to the first assertion and yields a nonzero constant ground-state polynomial. The finite-radius clause is restricted to positive parameters. The parameter one is excluded, and the polydisk has a strict coordinate boundary.",
+        "correspondence": {
+          "conclusion": "Every eligible ground state has some common zero-free radius greater than one. For each positive parameter, the polynomial is zero-free at its inverse-square-root radius and has a zero inside every larger common open polydisk.",
+          "correspondence": "Relabeling the vertices preserves the edge sum and permutes the complex coordinates. The entrywise Lean definitions give the paper’s Hamiltonian, amplitudes and polydisk test. Lemma Twelve and homogeneity identify all nonzero representatives of the ground state for this test.",
+          "definitions": "The Hamiltonian is the negative sum of unnormalized rank-one edge operators, with identities on the other sites. The generating polynomial and common open polydisk follow Equation Two and Definition One.",
+          "hypotheses": "The graph is finite, connected and simple, has at least two vertices, and carries one common real parameter from zero inclusive to one exclusive. The chosen vector is a nonzero lowest-energy eigenvector.",
+          "reviewer": "site-review-sR3iruq3sXQTS3GRYnflJXWhguJqB-grDPiDkYpA7yw",
+          "scope": "Both assertions concern the zero-phase ground state and share the same graph domain. The arbitrary-phase version is asked separately in Section Five point Six. The parity and gap conjectures carry their own numbers.",
+          "source_statement": "The first arXiv version of Lee-Yang tensors and Hamiltonian complexity states both radius claims in Conjecture One, Section Five point Four, page twenty-one."
+        },
+        "dependencies": "The target imports Mathlib and defines the matrix entries, eigenvector predicate and nonvanishing test locally. Sections Two and Five provide the source definitions and Lemma Twelve explains equivalence of ground-state representatives.",
+        "domains": "Lean uses a finite simple graph, all its binary strings, complex ground-state amplitudes and independent complex coordinates, with real energies, parameters and radii.",
+        "evidence": {
+          "audit_sha256": "2fa43035779f22ffd8fe36f1d91c7dd45bc2cf814a2a6629175809b7a443b6cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a7145d048e1c2a6d6dcca09dd3907d821d0311a31141a8a29cd0362e8baf6c2a"
+        },
+        "nonvacuity": "A connected two-vertex graph already satisfies the graph premises. The Hamiltonian is finite Hermitian and has a nonzero ground vector, and the polydisk contains the origin for each stated radius.",
+        "preparer": "site-publication-76c424d9e36bc5139a5fb3af6e8d6a470ebf49ae",
+        "reviewer": "site-review-sR3iruq3sXQTS3GRYnflJXWhguJqB-grDPiDkYpA7yw",
+        "source_sha256": "0d4670f3ad6338b5a8c0b3c07e3cdfe1bede4ddbe082028ce9bb69f9a7fb462e",
+        "target_digest": "ed80081adf0ad8cd24edfcb73f1f946a46fe4e16d3dc62fcdd0d8c582896d3e0"
+      },
       "source": {
         "authors": [
           "Benjamin Wong",
@@ -37,7 +61,7 @@
         "revision": "76c424d9e36bc5139a5fb3af6e8d6a470ebf49ae",
         "sha256": "0d4670f3ad6338b5a8c0b3c07e3cdfe1bede4ddbe082028ce9bb69f9a7fb462e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ed80081adf0ad8cd24edfcb73f1f946a46fe4e16d3dc62fcdd0d8c582896d3e0"
     }
   }
