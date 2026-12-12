@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-edge graph on two vertices is included. Zero is included, and the right endpoint one is excluded from Conjecture One.",
+      "clause": "graph_parameter",
+      "conclusion": "Each eligible graph and parameter is passed to the ground-state and radius clauses, which concern the same Hamiltonian for that pair.",
+      "definitions": "A Lean simple graph has a symmetric, loopless adjacency relation. The finite vertex type gives a relabeling of the paper’s vertices by consecutive indices.",
+      "dependencies": "The interaction graph convention is on page sixteen of the paper. The size, connectedness, and parameter bounds occur in Conjecture One on page twenty-one.",
+      "hypotheses": "The explicit connectedness premise and real inequalities give the same connected graph domain and the same interval from zero inclusive to one exclusive.",
+      "nonvacuity": "The connected graph consisting of a single edge gives an admissible instance for every parameter in the stated interval.",
+      "quantifiers": "For every natural vertex count of at least two, the proposition ranges over every connected simple graph on that vertex set and each permitted real parameter.",
+      "scope_and_credit": "Wong, Bravyi, Gosset, and Liu quantify over connected graphs in Conjecture One. The frozen domain includes bipartite and non-bipartite graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero a local term survives only when both endpoint bits in both strings are zero. This gives the paper’s diagonal zero-parameter operator.",
+      "clause": "zero_phase_hamiltonian",
+      "conclusion": "The outer minus sign yields the Hamiltonian of Equations Sixty-Three and Sixty-Four with the unnormalized rank-one local operator.",
+      "definitions": "The endpoint amplitudes are one for two zeros, the real parameter for two ones, and zero for mixed bits. Their product gives the real rank-one entry.",
+      "dependencies": "The rank-one bra uses complex conjugation. All local amplitudes are real here, so the displayed product already equals the bra-ket matrix entry.",
+      "hypotheses": "Adjacency and increasing order select the edge. Equality of the input and output at all other coordinates implements the tensor identity.",
+      "nonvacuity": "A connected graph on at least two vertices has an edge, and every such edge contributes its negative unit entry to the all-zero diagonal.",
+      "quantifiers": "For each pair of computational basis strings the matrix entry sums over all vertices in increasing pairs, with each undirected edge contributing once.",
+      "scope_and_credit": "Wong and coauthors define this zero-phase operator in Section Five point Four. Section Five point Six defines a separate family with edge phases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lemma Twelve ensures a one-dimensional ground eigenspace throughout the source interval, including zero. All nonzero scalar multiples give the same zero set.",
+      "clause": "ground_state",
+      "conclusion": "The inequality compares the candidate energy with every eigenvalue arising from a nonzero eigenvector, so it selects the lowest eigenspace.",
+      "definitions": "The preceding eigenvector predicate requires a nonzero vector and asserts the matrix-vector eigenvalue equation in each computational basis coordinate.",
+      "dependencies": "The finite Hermitian spectral theorem and homogeneity of the generating polynomial justify the ground-state interpretation. Lean encodes the eigenvalue equations directly.",
+      "hypotheses": "The edge sum is a finite complex Hermitian matrix with real entries. Its eigenvalues are real, which justifies the quantifier over real energies.",
+      "nonvacuity": "The computational basis is finite and nonempty. A Hermitian matrix on this space has a smallest eigenvalue and a corresponding nonzero vector.",
+      "quantifiers": "Every computational-basis amplitude function is tested whenever it has a real eigenvalue that is at most every real eigenvalue of the same matrix.",
+      "scope_and_credit": "The source uses the ground state of the original Hamiltonian. Its authors establish uniqueness up to scalar through Lemma Twelve on pages twenty-two and twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero string has empty support. Its empty product is one and its amplitude gives the constant coefficient of the polynomial.",
+      "clause": "generating_polynomial",
+      "conclusion": "The tested value is the sum of each amplitude times its support monomial. This is the multivariate generating polynomial of the state.",
+      "definitions": "The index type is the set of binary functions on the vertex set. Filtering by the bit equal to one gives precisely the support in Equation Two.",
+      "dependencies": "The finite sums and products implement Equation Two using the source definition of support. They use the standard empty product convention.",
+      "hypotheses": "The coefficients are computational-basis amplitudes of the same ground state used in the surrounding assertion. Coordinate values are independent complex numbers.",
+      "nonvacuity": "Distinct binary strings correspond to distinct monomials. A nonzero amplitude vector therefore defines a polynomial with at least one nonzero coefficient.",
+      "quantifiers": "For each complex coordinate tuple the sum ranges over every binary string, and the product for that string runs over its one-valued coordinates.",
+      "scope_and_credit": "The generating polynomial and the identification of computational states with complex tensors are defined by Wong and coauthors in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coordinate of modulus exactly equal to the radius lies outside that open polydisk. Such a zero is compatible with membership at that radius.",
+      "clause": "common_open_polydisk",
+      "conclusion": "The polynomial is nonzero everywhere in the open polydisk. Under classical logic, failure of this property supplies a tuple inside that polydisk with zero value.",
+      "definitions": "The norm of a Lean complex coordinate is its absolute value. A shared bound on each coordinate gives the source’s common open polydisk.",
+      "dependencies": "Definition One and Equations Three and Four characterize the source radius with independent coordinate inequalities and one common real bound.",
+      "hypotheses": "The local predicate has a real radius argument. All its uses in the conclusions have positive radii by the greater-than-one bound or the positive-parameter guard.",
+      "nonvacuity": "Every positive-radius polydisk contains the origin, so the nonvanishing test already requires the constant coefficient to be nonzero.",
+      "quantifiers": "The predicate first ranges over every complex tuple and then requires the strict modulus inequality at each coordinate before asserting nonvanishing.",
+      "scope_and_credit": "The zero-free condition is the original Lee–Yang tensor definition in Section Two, around the origin in all complex coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the unique ground state is the all-zero computational basis state up to a nonzero factor, as stated on page twenty-three. Its polynomial is a nonzero constant.",
+      "clause": "radius_greater_than_one",
+      "conclusion": "The witness must exceed one strictly and satisfy common-radius Lee–Yang membership. A witness equal to one would fail the stipulated inequality.",
+      "definitions": "Membership at the witness means zero-freeness on the open polydisk where each coordinate has modulus smaller than the witness.",
+      "dependencies": "The existence clause uses the local generating-polynomial predicate and the minimum-energy premise. Lemma Eleven only treats the two-vertex input.",
+      "hypotheses": "The first conjunct uses all of the graph and ground-state hypotheses and the full half-open parameter interval, including zero.",
+      "nonvacuity": "The graph and ground-state premises have valid instances, and the polydisk at every admissible witness contains the origin and other complex points.",
+      "quantifiers": "For each admissible graph, parameter and ground-state vector the first conjunct asks for an existential real radius. The witness may depend on the instance.",
+      "scope_and_credit": "This is the first assertion of the four authors’ Conjecture One on page twenty-one, for the zero-phase ground-state polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula for a finite radius is meaningful for strictly positive parameters. At zero, page twenty-three gives the all-zero basis state, whose polynomial admits every finite positive radius.",
+      "clause": "exact_radius",
+      "conclusion": "The candidate polydisk is zero-free and every strictly larger common open polydisk contains a zero. The conjunction encodes both directions of exactness.",
+      "definitions": "For positive real parameters the inverse of the positive square root is the real power with exponent minus one half used in the paper.",
+      "dependencies": "The negated universal nonvanishing condition gives a zero by classical logic. The same multivariate polynomial is used at the candidate and all larger radii.",
+      "hypotheses": "The inherited upper bound of one and the new strictly positive lower bound put the parameter in the open interval from zero to one.",
+      "nonvacuity": "For every admissible positive parameter the proposed radius is finite and strictly greater than one, and larger real radii exist.",
+      "quantifiers": "For each graph and ground state already quantified, the positive-parameter implication requires membership at the proposed radius and failure at every strictly larger real radius.",
+      "scope_and_credit": "This is the stronger assertion in the same numbered conjecture on page twenty-one. Numerical Study One on the following page tests specialized polynomials.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a7145d048e1c2a6d6dcca09dd3907d821d0311a31141a8a29cd0362e8baf6c2a",
+  "repository": "lean4human/L4H-20261212-013605-E13C-ZeroPhaseGroundStateLeeYangRadius",
+  "reviewer_operation": "site-review-sR3iruq3sXQTS3GRYnflJXWhguJqB-grDPiDkYpA7yw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is Conjecture One in Section Five point Four of the first arXiv version. The audit covers the graph and parameter domain, the zero-phase operator of Equations Sixty-Three and Sixty-Four, the ground-state premise, the generating polynomial of Equation Two, and the polydisk of Definition One and Equation Four. It covers both the radius exceeding one and the zero-freeness and larger-radius zero requirements for exactness at the inverse square root. The first clause includes the zero parameter, whose ground-state polynomial is constant by the ground-state identification on page twenty-three. The more ambitious finite-radius formula is applied to positive parameters, its real domain. The original four authors receive credit for both assertions.",
+  "source_digest": "0d4670f3ad6338b5a8c0b3c07e3cdfe1bede4ddbe082028ce9bb69f9a7fb462e",
+  "target_id": "proposition"
+}

@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(G=(V,E)\\) be a connected simple graph with \\(V=\\{1,\\ldots,n\\}\\) and \\(n\\ge 2\\). For \\(s\\in[0,1)\\),",
+      "id": "graph_parameter",
+      "lean_fragment": "    ∀ (n : ℕ), 2 ≤ n →\n    ∀ (G : SimpleGraph (Fin n)), G.Connected →\n    ∀ (s : ℝ), 0 ≤ s → s < 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "put \\(\\lvert\\phi_s\\rangle=\\lvert 00\\rangle+s\\lvert 11\\rangle\\) and define the zero-phase EPR-like Hamiltonian\n\\[\nH_s=-\\sum_{\\{p,q\\}\\in E}(\\lvert\\phi_s\\rangle\\langle\\phi_s\\rvert)_{p,q}.\n\\]\nEach summand acts on the qubits at \\(p\\) and \\(q\\) and as the identity on every other qubit.",
+      "id": "zero_phase_hamiltonian",
+      "lean_fragment": "      let edgeAmplitude : Fin n → Fin n → (Fin n → Fin 2) → ℂ :=\n        fun p q x =>\n          if x p = 0 ∧ x q = 0 then 1\n          else if x p = 1 ∧ x q = 1 then (s : ℂ)\n          else 0\n      let hamiltonianEntry : (Fin n → Fin 2) → (Fin n → Fin 2) → ℂ :=\n        fun y x =>\n          -(Finset.univ.sum fun p : Fin n =>\n            Finset.univ.sum fun q : Fin n =>\n              if p < q ∧ G.Adj p q ∧ (∀ k : Fin n, k ≠ p → k ≠ q → y k = x k) then\n                edgeAmplitude p q y * edgeAmplitude p q x\n              else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(\\psi\\) be a nonzero ground-state eigenvector of \\(H_s\\), with amplitudes \\(\\psi_x\\) in the computational basis.",
+      "id": "ground_state",
+      "lean_fragment": "      ∀ ψ : (Fin n → Fin 2) → ℂ,\n        (∃ energy : ℝ, isEigenvector ψ energy ∧\n          ∀ otherEnergy : ℝ, (∃ φ, isEigenvector φ otherEnergy) → energy ≤ otherEnergy) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define its generating polynomial by\n\\[\nf_\\psi(z)=\\sum_{x\\in\\{0,1\\}^n}\\psi_x\\prod_{i:\\,x_i=1}z_i,\\qquad z\\in\\mathbb C^n.\n\\]",
+      "id": "generating_polynomial",
+      "lean_fragment": "            (Finset.univ.sum fun x =>\n              ψ x * (Finset.univ.filter fun k : Fin n => x k = 1).prod z) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real \\(r>0\\), write \\(\\psi\\in\\mathrm{LY}(r)\\) when \\(f_\\psi(z)\\ne 0\\) for every \\(z\\in\\mathbb C^n\\) with \\(\\lvert z_i\\rvert<r\\) for all \\(i\\).",
+      "id": "common_open_polydisk",
+      "lean_fragment": "      let inLeeYang : ((Fin n → Fin 2) → ℂ) → ℝ → Prop :=\n        fun ψ r =>\n          ∀ z : Fin n → ℂ, (∀ k : Fin n, ‖z k‖ < r) →\n            (Finset.univ.sum fun x =>\n              ψ x * (Finset.univ.filter fun k : Fin n => x k = 1).prod z) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such \\(G\\) and \\(s\\), there exists \\(r>1\\) with \\(\\psi\\in\\mathrm{LY}(r)\\).",
+      "id": "radius_greater_than_one",
+      "lean_fragment": "        (∃ r : ℝ, 1 < r ∧ inLeeYang ψ r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It further asserts that for every \\(0<s<1\\), the exact common Lee–Yang radius is \\(s^{-1/2}\\). In other words, \\(\\psi\\in\\mathrm{LY}(s^{-1/2})\\) and \\(\\psi\\notin\\mathrm{LY}(r)\\) for every \\(r>s^{-1/2}\\).",
+      "id": "exact_radius",
+      "lean_fragment": "        (0 < s →\n          inLeeYang ψ (Real.sqrt s)⁻¹ ∧\n          ∀ r : ℝ, (Real.sqrt s)⁻¹ < r → ¬ inLeeYang ψ r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-76c424d9e36bc5139a5fb3af6e8d6a470ebf49ae",
+  "reading": {
+    "en": {
+      "contribution": "The target records both the existence of a common radius greater than one and the stronger claim for positive interaction parameters. It tests zero-freeness at the reciprocal of the positive square root of the interaction parameter and the existence of a zero in every larger open polydisk.",
+      "credit": "Benjamin Wong, Sergey Bravyi, David Gosset, and Yinchen Liu formulated both assertions in Conjecture One. Their paper discusses the two-vertex ground-state limit after Lemma Eleven and establishes ground-state nondegeneracy in Lemma Twelve.",
+      "motivation": "A common Lee–Yang radius greater than one gives a zero-free neighborhood of the ground-state generating polynomial beyond the unit polydisk. The conjecture asks how far this property extends for connected zero-phase EPR-like interactions.",
+      "statement": "Let \\(G=(V,E)\\) be a connected simple graph with \\(V=\\{1,\\ldots,n\\}\\) and \\(n\\ge 2\\). For \\(s\\in[0,1)\\), put \\(\\lvert\\phi_s\\rangle=\\lvert 00\\rangle+s\\lvert 11\\rangle\\) and define the zero-phase EPR-like Hamiltonian\n\\[\nH_s=-\\sum_{\\{p,q\\}\\in E}(\\lvert\\phi_s\\rangle\\langle\\phi_s\\rvert)_{p,q}.\n\\]\nEach summand acts on the qubits at \\(p\\) and \\(q\\) and as the identity on every other qubit.\n\nLet \\(\\psi\\) be a nonzero ground-state eigenvector of \\(H_s\\), with amplitudes \\(\\psi_x\\) in the computational basis. Define its generating polynomial by\n\\[\nf_\\psi(z)=\\sum_{x\\in\\{0,1\\}^n}\\psi_x\\prod_{i:\\,x_i=1}z_i,\\qquad z\\in\\mathbb C^n.\n\\]\nFor a real \\(r>0\\), write \\(\\psi\\in\\mathrm{LY}(r)\\) when \\(f_\\psi(z)\\ne 0\\) for every \\(z\\in\\mathbb C^n\\) with \\(\\lvert z_i\\rvert<r\\) for all \\(i\\).\n\nThe conjecture asserts that for every such \\(G\\) and \\(s\\), there exists \\(r>1\\) with \\(\\psi\\in\\mathrm{LY}(r)\\). It further asserts that for every \\(0<s<1\\), the exact common Lee–Yang radius is \\(s^{-1/2}\\). In other words, \\(\\psi\\in\\mathrm{LY}(s^{-1/2})\\) and \\(\\psi\\notin\\mathrm{LY}(r)\\) for every \\(r>s^{-1/2}\\).",
+      "title": "Wong–Bravyi–Gosset–Liu Conjecture One on the Zero-Phase Lee–Yang Radius"
+    },
+    "zh": {
+      "contribution": "这一形式化保留共同半径大于一的存在性和正相互作用参数下的精确半径断言。候选半径是相互作用参数的正平方根的倒数，在该开多圆盘内要求无零点，并要求每个更大的开多圆盘内都有零点。",
+      "credit": "Benjamin Wong、Sergey Bravyi、David Gosset 和 Yinchen Liu 在猜想一中提出这两层断言。原文在引理十一之后讨论双顶点基态极限，并在引理十二证明基态非简并。",
+      "motivation": "共同李–杨半径大于一，意味着基态生成多项式的无零区域超出单位开多圆盘。原猜想询问，这一性质在连通图上的零相位类 EPR 相互作用中成立到什么半径。",
+      "statement": "设 \\(G=(V,E)\\) 是连通简单图，顶点集为 \\(V=\\{1,\\ldots,n\\}\\)，且 \\(n\\ge 2\\)。对 \\(s\\in[0,1)\\)，令 \\(\\lvert\\phi_s\\rangle=\\lvert 00\\rangle+s\\lvert 11\\rangle\\)，定义零相位类 EPR 哈密顿量\n\\[\nH_s=-\\sum_{\\{p,q\\}\\in E}(\\lvert\\phi_s\\rangle\\langle\\phi_s\\rvert)_{p,q}.\n\\]\n每一项作用于顶点 \\(p\\) 和 \\(q\\) 处的量子比特，在其余量子比特上取恒等算符。\n\n令 \\(\\psi\\) 为 \\(H_s\\) 的任一非零基态本征向量，记 \\(\\psi_x\\) 为其在计算基中的振幅。定义生成多项式\n\\[\nf_\\psi(z)=\\sum_{x\\in\\{0,1\\}^n}\\psi_x\\prod_{i:\\,x_i=1}z_i,\\qquad z\\in\\mathbb C^n.\n\\]\n对实数 \\(r>0\\)，若对所有满足各坐标 \\(\\lvert z_i\\rvert<r\\) 的 \\(z\\in\\mathbb C^n\\) 都有 \\(f_\\psi(z)\\ne 0\\)，则记 \\(\\psi\\in\\mathrm{LY}(r)\\)。\n\n猜想断言，对每个符合上述条件的 \\(G\\) 和 \\(s\\)，都存在 \\(r>1\\) 使 \\(\\psi\\in\\mathrm{LY}(r)\\)。更强的断言是，对每个 \\(0<s<1\\)，精确的共同 Lee–Yang 半径为 \\(s^{-1/2}\\)，即 \\(\\psi\\in\\mathrm{LY}(s^{-1/2})\\)，且对每个 \\(r>s^{-1/2}\\) 都有 \\(\\psi\\notin\\mathrm{LY}(r)\\)。",
+      "title": "Wong、Bravyi、Gosset 与 Liu 关于零相位基态 Lee–Yang 半径的猜想一"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013605-E13C-ZeroPhaseGroundStateLeeYangRadius",
+  "review_scope": {
+    "boundary_cases": "The zero parameter belongs to the first assertion and yields a nonzero constant ground-state polynomial. The finite-radius clause is restricted to positive parameters. The parameter one is excluded, and the polydisk has a strict coordinate boundary.",
+    "correspondence": {
+      "conclusion": "Every eligible ground state has some common zero-free radius greater than one. For each positive parameter, the polynomial is zero-free at its inverse-square-root radius and has a zero inside every larger common open polydisk.",
+      "correspondence": "Relabeling the vertices preserves the edge sum and permutes the complex coordinates. The entrywise Lean definitions give the paper’s Hamiltonian, amplitudes and polydisk test. Lemma Twelve and homogeneity identify all nonzero representatives of the ground state for this test.",
+      "definitions": "The Hamiltonian is the negative sum of unnormalized rank-one edge operators, with identities on the other sites. The generating polynomial and common open polydisk follow Equation Two and Definition One.",
+      "hypotheses": "The graph is finite, connected and simple, has at least two vertices, and carries one common real parameter from zero inclusive to one exclusive. The chosen vector is a nonzero lowest-energy eigenvector.",
+      "reviewer": "site-review-sR3iruq3sXQTS3GRYnflJXWhguJqB-grDPiDkYpA7yw",
+      "scope": "Both assertions concern the zero-phase ground state and share the same graph domain. The arbitrary-phase version is asked separately in Section Five point Six. The parity and gap conjectures carry their own numbers.",
+      "source_statement": "The first arXiv version of Lee-Yang tensors and Hamiltonian complexity states both radius claims in Conjecture One, Section Five point Four, page twenty-one."
+    },
+    "dependencies": "The target imports Mathlib and defines the matrix entries, eigenvector predicate and nonvanishing test locally. Sections Two and Five provide the source definitions and Lemma Twelve explains equivalence of ground-state representatives.",
+    "domains": "Lean uses a finite simple graph, all its binary strings, complex ground-state amplitudes and independent complex coordinates, with real energies, parameters and radii.",
+    "nonvacuity": "A connected two-vertex graph already satisfies the graph premises. The Hamiltonian is finite Hermitian and has a nonzero ground vector, and the polydisk contains the origin for each stated radius.",
+    "preparer": "site-publication-76c424d9e36bc5139a5fb3af6e8d6a470ebf49ae",
+    "reviewer": "site-review-sR3iruq3sXQTS3GRYnflJXWhguJqB-grDPiDkYpA7yw",
+    "source_sha256": "0d4670f3ad6338b5a8c0b3c07e3cdfe1bede4ddbe082028ce9bb69f9a7fb462e",
+    "target_digest": "ed80081adf0ad8cd24edfcb73f1f946a46fe4e16d3dc62fcdd0d8c582896d3e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Benjamin Wong",
+      "Sergey Bravyi",
+      "David Gosset",
+      "Yinchen Liu"
+    ],
+    "locator": "Section Five point Four, page twenty-one, Conjecture One.",
+    "path": "README.md",
+    "prior_credit": "The four authors formulated both radius assertions. Their Lemma Eleven supplies the two-vertex case by taking the ground-state limit, and their Lemma Twelve establishes uniqueness of the ground state for connected graphs throughout the conjectured parameter range.",
+    "revision": "76c424d9e36bc5139a5fb3af6e8d6a470ebf49ae",
+    "sha256": "0d4670f3ad6338b5a8c0b3c07e3cdfe1bede4ddbe082028ce9bb69f9a7fb462e"
+  },
+  "source_digest": "0d4670f3ad6338b5a8c0b3c07e3cdfe1bede4ddbe082028ce9bb69f9a7fb462e",
+  "sources": {
+    "README.md": {
+      "sha256": "0d4670f3ad6338b5a8c0b3c07e3cdfe1bede4ddbe082028ce9bb69f9a7fb462e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ), 2 ≤ n →\n    ∀ (G : SimpleGraph (Fin n)), G.Connected →\n    ∀ (s : ℝ), 0 ≤ s → s < 1 →\n      let edgeAmplitude : Fin n → Fin n → (Fin n → Fin 2) → ℂ :=\n        fun p q x =>\n          if x p = 0 ∧ x q = 0 then 1\n          else if x p = 1 ∧ x q = 1 then (s : ℂ)\n          else 0\n      let hamiltonianEntry : (Fin n → Fin 2) → (Fin n → Fin 2) → ℂ :=\n        fun y x =>\n          -(Finset.univ.sum fun p : Fin n =>\n            Finset.univ.sum fun q : Fin n =>\n              if p < q ∧ G.Adj p q ∧ (∀ k : Fin n, k ≠ p → k ≠ q → y k = x k) then\n                edgeAmplitude p q y * edgeAmplitude p q x\n              else 0)\n      let isEigenvector : ((Fin n → Fin 2) → ℂ) → ℝ → Prop :=\n        fun ψ energy =>\n          ψ ≠ 0 ∧ ∀ y : Fin n → Fin 2,\n            (Finset.univ.sum fun x => hamiltonianEntry y x * ψ x) = (energy : ℂ) * ψ y\n      let inLeeYang : ((Fin n → Fin 2) → ℂ) → ℝ → Prop :=\n        fun ψ r =>\n          ∀ z : Fin n → ℂ, (∀ k : Fin n, ‖z k‖ < r) →\n            (Finset.univ.sum fun x =>\n              ψ x * (Finset.univ.filter fun k : Fin n => x k = 1).prod z) ≠ 0\n      ∀ ψ : (Fin n → Fin 2) → ℂ,\n        (∃ energy : ℝ, isEigenvector ψ energy ∧\n          ∀ otherEnergy : ℝ, (∃ φ, isEigenvector φ otherEnergy) → energy ≤ otherEnergy) →\n        (∃ r : ℝ, 1 < r ∧ inLeeYang ψ r) ∧\n        (0 < s →\n          inLeeYang ψ (Real.sqrt s)⁻¹ ∧\n          ∀ r : ℝ, (Real.sqrt s)⁻¹ < r → ¬ inLeeYang ψ r)\n",
+    "state": "preparing",
+    "target_digest": "ed80081adf0ad8cd24edfcb73f1f946a46fe4e16d3dc62fcdd0d8c582896d3e0"
+  },
+  "target_id": "proposition"
+}
