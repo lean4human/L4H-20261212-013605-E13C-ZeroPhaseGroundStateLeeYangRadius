@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013605-E13C-ZeroPhaseGroundStateLeeYangRadius",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G=(V,E)\\) be a connected simple graph with \\(V=\\{1,\\ldots,n\\}\\) and \\(n\\ge 2\\). For \\(s\\in[0,1)\\), put \\(\\lvert\\phi_s\\rangle=\\lvert 00\\rangle+s\\lvert 11\\rangle\\) and define the zero-phase EPR-like Hamiltonian\n\\[\nH_s=-\\sum_{\\{p,q\\}\\in E}(\\lvert\\phi_s\\rangle\\langle\\phi_s\\rvert)_{p,q}.\n\\]\nEach summand acts on the qubits at \\(p\\) and \\(q\\) and as the identity on every other qubit.\n\nLet \\(\\psi\\) be a nonzero ground-state eigenvector of \\(H_s\\), with amplitudes \\(\\psi_x\\) in the computational basis. Define its generating polynomial by\n\\[\nf_\\psi(z)=\\sum_{x\\in\\{0,1\\}^n}\\psi_x\\prod_{i:\\,x_i=1}z_i,\\qquad z\\in\\mathbb C^n.\n\\]\nFor a real \\(r>0\\), write \\(\\psi\\in\\mathrm{LY}(r)\\) when \\(f_\\psi(z)\\ne 0\\) for every \\(z\\in\\mathbb C^n\\) with \\(\\lvert z_i\\rvert<r\\) for all \\(i\\).\n\nThe conjecture asserts that for every such \\(G\\) and \\(s\\), there exists \\(r>1\\) with \\(\\psi\\in\\mathrm{LY}(r)\\). It further asserts that for every \\(0<s<1\\), the exact common Lee–Yang radius is \\(s^{-1/2}\\). In other words, \\(\\psi\\in\\mathrm{LY}(s^{-1/2})\\) and \\(\\psi\\notin\\mathrm{LY}(r)\\) for every \\(r>s^{-1/2}\\).",
+          "title": "Wong–Bravyi–Gosset–Liu Conjecture One on the Zero-Phase Lee–Yang Radius",
+          "value": "The conjecture asks whether every connected interaction graph gives a ground-state generating polynomial that is zero-free on a common open polydisk of radius greater than one. The stronger assertion prescribes the exact radius from the interaction parameter alone."
+        },
+        "zh": {
+          "statement": "设 \\(G=(V,E)\\) 是连通简单图，顶点集为 \\(V=\\{1,\\ldots,n\\}\\)，且 \\(n\\ge 2\\)。对 \\(s\\in[0,1)\\)，令 \\(\\lvert\\phi_s\\rangle=\\lvert 00\\rangle+s\\lvert 11\\rangle\\)，定义零相位类 EPR 哈密顿量\n\\[\nH_s=-\\sum_{\\{p,q\\}\\in E}(\\lvert\\phi_s\\rangle\\langle\\phi_s\\rvert)_{p,q}.\n\\]\n每一项作用于顶点 \\(p\\) 和 \\(q\\) 处的量子比特，在其余量子比特上取恒等算符。\n\n令 \\(\\psi\\) 为 \\(H_s\\) 的任一非零基态本征向量，记 \\(\\psi_x\\) 为其在计算基中的振幅。定义生成多项式\n\\[\nf_\\psi(z)=\\sum_{x\\in\\{0,1\\}^n}\\psi_x\\prod_{i:\\,x_i=1}z_i,\\qquad z\\in\\mathbb C^n.\n\\]\n对实数 \\(r>0\\)，若对所有满足各坐标 \\(\\lvert z_i\\rvert<r\\) 的 \\(z\\in\\mathbb C^n\\) 都有 \\(f_\\psi(z)\\ne 0\\)，则记 \\(\\psi\\in\\mathrm{LY}(r)\\)。\n\n猜想断言，对每个符合上述条件的 \\(G\\) 和 \\(s\\)，都存在 \\(r>1\\) 使 \\(\\psi\\in\\mathrm{LY}(r)\\)。更强的断言是，对每个 \\(0<s<1\\)，精确的共同 Lee–Yang 半径为 \\(s^{-1/2}\\)，即 \\(\\psi\\in\\mathrm{LY}(s^{-1/2})\\)，且对每个 \\(r>s^{-1/2}\\) 都有 \\(\\psi\\notin\\mathrm{LY}(r)\\)。",
+          "title": "Wong、Bravyi、Gosset 与 Liu 关于零相位基态 Lee–Yang 半径的猜想一",
+          "value": "这一猜想询问，连通相互作用图的基态生成多项式是否总在共同半径大于一的开多圆盘内无零点。更强的断言给出了仅取决于相互作用参数的精确半径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Benjamin Wong",
+          "Sergey Bravyi",
+          "David Gosset",
+          "Yinchen Liu"
+        ],
+        "locator": "Section Five point Four, page twenty-one, Conjecture One.",
+        "path": "README.md",
+        "prior_credit": "The four authors formulated both radius assertions. Their Lemma Eleven supplies the two-vertex case by taking the ground-state limit, and their Lemma Twelve establishes uniqueness of the ground state for connected graphs throughout the conjectured parameter range.",
+        "revision": "76c424d9e36bc5139a5fb3af6e8d6a470ebf49ae",
+        "sha256": "0d4670f3ad6338b5a8c0b3c07e3cdfe1bede4ddbe082028ce9bb69f9a7fb462e"
+      },
+      "state": "preparing",
+      "target_digest": "ed80081adf0ad8cd24edfcb73f1f946a46fe4e16d3dc62fcdd0d8c582896d3e0"
+    }
+  }
 }
